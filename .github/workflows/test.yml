@@ -78,7 +78,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           uv run pytest -m integration
-          uv run gha-artifact-client delete "gha-artifact-upload-integration-${{ github.run_id }}.txt"
+          uv run gha-artifact-client delete "gha-artifact-upload-integration-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.txt"
 
       - name: Live CLI test
         env:

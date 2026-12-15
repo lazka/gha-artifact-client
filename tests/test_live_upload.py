@@ -23,8 +23,9 @@ def test_live_upload_visible_via_pygithub(tmp_path: Path) -> None:
     token = _require_env("GITHUB_TOKEN")
     repository_name = _require_env("GITHUB_REPOSITORY")
     run_id = int(_require_env("GITHUB_RUN_ID"))
+    run_attempt = _require_env("GITHUB_RUN_ATTEMPT")
 
-    artifact_name = f"gha-artifact-upload-integration-{run_id}.txt"
+    artifact_name = f"gha-artifact-upload-integration-{run_id}-{run_attempt}.txt"
     artifact_file = tmp_path / artifact_name
     artifact_file.write_text("integration artifact payload\n", encoding="utf-8")
     expected_digest = hashlib.sha256(artifact_file.read_bytes()).hexdigest()

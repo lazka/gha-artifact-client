@@ -220,12 +220,10 @@ async function getSignedUrl(payload) {
 }
 
 /**
- * @param {ListPayload} payload
+ * @param {ListPayload} _payload
  * @returns {Promise<{artifacts: Array<ListArtifactInfo>}>}
  */
-async function listArtifacts(payload) {
-  void payload
-
+async function listArtifacts(_payload) {
   const backendIds = getBackendIdsFromToken()
   const artifactClient = internalArtifactTwirpClient()
 
